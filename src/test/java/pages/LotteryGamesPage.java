@@ -1,18 +1,22 @@
 package pages;
 
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.iOSXCUITFindBy;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 import org.testng.Assert;
+import utils.AndroidActions;
 import utils.BaseActions;
 import utils.ConfigReader;
 
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.Year;
 import java.time.ZoneId;
@@ -22,68 +26,75 @@ import java.util.Locale;
 
 public class LotteryGamesPage {
 
+    private static final By GAME_TAB_STRIP = By.xpath(
+            "//androidx.recyclerview.widget.RecyclerView[android.widget.FrameLayout[contains(@content-desc,' Tab')]]");
+
     private final BaseActions baseActions;
+    private final boolean android;
+    private final AppiumDriver driver;
 
     // -------------------- HOME PAGE NAVIGATION --------------------
 
     @iOSXCUITFindBy(accessibility = "sayisal_loto_game")
-    @AndroidFindBy(accessibility = "sayisal_loto_game")
+    @AndroidFindBy(accessibility = "Sayısal Loto Tab")
     private WebElement sayisalLotoGameButton;
 
     @iOSXCUITFindBy(accessibility = "super_loto_game")
-    @AndroidFindBy(accessibility = "super_loto_game")
+    @AndroidFindBy(accessibility = "Süper Loto Tab")
     private WebElement superLotoGameButton;
 
     @iOSXCUITFindBy(accessibility = "sans_topu_game")
-    @AndroidFindBy(accessibility = "sans_topu_game")
+    @AndroidFindBy(accessibility = "Şans Topu Tab")
     private WebElement sansTopuGameButton;
 
     @iOSXCUITFindBy(accessibility = "on_numara_game")
-    @AndroidFindBy(accessibility = "on_numara_game")
+    @AndroidFindBy(accessibility = "On Numara Tab")
     private WebElement onNumaraGameButton;
 
     // -------------------- GAME TYPE TABS --------------------
 
     @iOSXCUITFindBy(accessibility = "simple_tab")
-    @AndroidFindBy(accessibility = "simple_tab")
+    @AndroidFindBy(xpath = "//android.widget.Button[@text='Sen Seç']")
     private WebElement simpleTab;
 
     @iOSXCUITFindBy(accessibility = "multiple_tab")
-    @AndroidFindBy(accessibility = "multiple_tab")
+    @AndroidFindBy(xpath = "//android.widget.Button[@text='Sistem Oyunu']")
     private WebElement multipleTab;
 
     // -------------------- TICKET PURCHASE --------------------
 
     @iOSXCUITFindBy(accessibility = "random_button")
-    @AndroidFindBy(accessibility = "random_button")
+    @AndroidFindBy(xpath = "//android.widget.Button[@text='Rastgele']")
     private WebElement randomButton;
 
     @iOSXCUITFindBy(accessibility = "buy_button")
-    @AndroidFindBy(accessibility = "buy_button")
+    @AndroidFindBy(xpath = "//android.widget.Button[@text='SATIN AL']")
     private WebElement buyButton;
 
+    // TODO: The purchase-confirmation dialog was not opened during locator inspection.
     @iOSXCUITFindBy(accessibility = "confirm_button")
     @AndroidFindBy(accessibility = "confirm_button")
     private WebElement confirmButton;
 
     @iOSXCUITFindBy(accessibility = "play_again_button")
-    @AndroidFindBy(accessibility = "play_again_button")
+    @AndroidFindBy(xpath = "//android.widget.Button[@text='YENİDEN OYNA']")
     private WebElement playAgainButton;
 
     // -------------------- RECEIPT ELEMENTS --------------------
 
     @iOSXCUITFindBy(accessibility = "receipt_ticket_detail_title")
-    @AndroidFindBy(accessibility = "receipt_ticket_detail_title")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Bilet Detayları']")
     private WebElement receiptTicketDetailTitle;
 
     @iOSXCUITFindBy(accessibility = "receipt_date_text")
-    @AndroidFindBy(accessibility = "receipt_date_text")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Bilet Detayları']/following-sibling::android.widget.TextView[contains(@text,' - ')]")
     private WebElement receiptDateText;
 
     @iOSXCUITFindBy(accessibility = "receipt_price_text")
-    @AndroidFindBy(accessibility = "receipt_price_text")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Bilet Detayları']/following-sibling::android.widget.TextView[1]")
     private WebElement receiptPriceText;
 
+    // TODO: Verify the post-purchase countdown block on a fresh receipt.
     @iOSXCUITFindBy(accessibility = "receipt_waiting_for_draw_title")
     @AndroidFindBy(accessibility = "receipt_waiting_for_draw_title")
     private WebElement receiptWaitingForDrawTitle;
@@ -105,67 +116,67 @@ public class LotteryGamesPage {
     private WebElement receiptDateTitle;
 
     @iOSXCUITFindBy(accessibility = "receipt_replay_button")
-    @AndroidFindBy(accessibility = "receipt_replay_button")
+    @AndroidFindBy(xpath = "//android.widget.Button[@text='YENİDEN OYNA']")
     private WebElement receiptReplayButton;
 
     @iOSXCUITFindBy(accessibility = "receipt_detail_title")
-    @AndroidFindBy(accessibility = "receipt_detail_title")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Detaylar']")
     private WebElement receiptDetailTitle;
 
     // -------------------- RECEIPT DETAIL FIELDS --------------------
 
     @iOSXCUITFindBy(accessibility = "receipt_detail_game_type")
-    @AndroidFindBy(accessibility = "receipt_detail_game_type")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Oyun Modu']/following-sibling::android.widget.TextView[1]")
     private WebElement receiptDetailGameType;
 
     @iOSXCUITFindBy(accessibility = "receipt_detail_game_code")
-    @AndroidFindBy(accessibility = "receipt_detail_game_code")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Oyun kodu']/following-sibling::android.widget.TextView[1]")
     private WebElement receiptDetailGameCode;
 
     @iOSXCUITFindBy(accessibility = "receipt_detail_date")
-    @AndroidFindBy(accessibility = "receipt_detail_date")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Tarih']/following-sibling::android.widget.TextView[1]")
     private WebElement receiptDetailDate;
 
     @iOSXCUITFindBy(accessibility = "receipt_detail_account")
-    @AndroidFindBy(accessibility = "receipt_detail_account")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Hesap Bilgisi']/following-sibling::android.widget.TextView[1]")
     private WebElement receiptDetailAccount;
 
     @iOSXCUITFindBy(accessibility = "receipt_detail_serial_no")
-    @AndroidFindBy(accessibility = "receipt_detail_serial_no")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Seri numarası']/following-sibling::android.widget.TextView[1]")
     private WebElement receiptDetailSerialNo;
 
     @iOSXCUITFindBy(accessibility = "receipt_detail_column_count")
-    @AndroidFindBy(accessibility = "receipt_detail_column_count")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Kolon sayısı']/following-sibling::android.widget.TextView[1]")
     private WebElement receiptDetailColumnCount;
 
     @iOSXCUITFindBy(accessibility = "receipt_detail_game_no")
-    @AndroidFindBy(accessibility = "receipt_detail_game_no")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Oyun No']/following-sibling::android.widget.TextView[1]")
     private WebElement receiptDetailGameNo;
 
     // -------------------- TICKET DETAIL (POST-PURCHASE) --------------------
 
     @iOSXCUITFindBy(accessibility = "ticket_detail_game_code")
-    @AndroidFindBy(accessibility = "ticket_detail_game_code")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Oyun kodu']/following-sibling::android.widget.TextView[1]")
     private WebElement ticketDetailGameCode;
 
     @iOSXCUITFindBy(accessibility = "ticket_detail_game_no")
-    @AndroidFindBy(accessibility = "ticket_detail_game_no")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Oyun No']/following-sibling::android.widget.TextView[1]")
     private WebElement ticketDetailGameNo;
 
     @iOSXCUITFindBy(accessibility = "ticket_detail_serial_no")
-    @AndroidFindBy(accessibility = "ticket_detail_serial_no")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Seri numarası']/following-sibling::android.widget.TextView[1]")
     private WebElement ticketDetailSerialNo;
 
     @iOSXCUITFindBy(accessibility = "ticket_detail_column_count")
-    @AndroidFindBy(accessibility = "ticket_detail_column_count")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Kolon sayısı']/following-sibling::android.widget.TextView[1]")
     private WebElement ticketDetailColumnCount;
 
     @iOSXCUITFindBy(accessibility = "ticket_detail_date")
-    @AndroidFindBy(accessibility = "ticket_detail_date")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Tarih']/following-sibling::android.widget.TextView[1]")
     private WebElement ticketDetailDate;
 
     @iOSXCUITFindBy(accessibility = "ticket_detail_account_no")
-    @AndroidFindBy(accessibility = "ticket_detail_account_no")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Hesap Bilgisi']/following-sibling::android.widget.TextView[1]")
     private WebElement ticketDetailAccountNo;
 
     // -------------------- CONSTRUCTOR --------------------
@@ -173,6 +184,8 @@ public class LotteryGamesPage {
     public LotteryGamesPage(AppiumDriver driver) {
         PageFactory.initElements(new AppiumFieldDecorator(driver, Duration.ofSeconds(10)), this);
         this.baseActions = new BaseActions(driver);
+        this.driver = driver;
+        this.android = "Android".equalsIgnoreCase(String.valueOf(driver.getCapabilities().getCapability("platformName")));
     }
 
     // -------------------- NAVIGATION --------------------
@@ -185,7 +198,24 @@ public class LotteryGamesPage {
      */
     public void navigateToLotteryGame(String gameName) {
         WebElement gameButton = resolveGameButton(gameName);
+        if (android) {
+            AndroidActions.scrollHorizontallyToElement(driver, GAME_TAB_STRIP,
+                    AppiumBy.accessibilityId(resolveGameName(gameName) + " Tab"));
+        }
         baseActions.click(gameButton);
+        if (android) {
+            baseActions.click(AppiumBy.accessibilityId(resolveGameName(gameName) + " Banner"));
+        }
+    }
+
+    private String resolveGameName(String gameName) {
+        return switch (gameName) {
+            case "Sayisal Loto" -> "Sayısal Loto";
+            case "Super Loto" -> "Süper Loto";
+            case "Sans Topu" -> "Şans Topu";
+            case "On Numara" -> "On Numara";
+            default -> throw new IllegalArgumentException("Unsupported game name: " + gameName);
+        };
     }
 
     private WebElement resolveGameButton(String gameName) {
@@ -433,7 +463,8 @@ public class LotteryGamesPage {
     private void verifyNextDrawDateIsInFuture(String text) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
         try {
-            ZonedDateTime nextDraw = ZonedDateTime.parse(text.trim(), formatter.withZone(ZoneId.systemDefault()));
+            ZonedDateTime nextDraw = LocalDateTime.parse(text.trim(), formatter)
+                    .atZone(ZoneId.systemDefault());
             Assert.assertTrue(
                     nextDraw.isAfter(ZonedDateTime.now()),
                     "Next draw date-time is not in the future: " + text

@@ -16,7 +16,7 @@ public class LoginPage {
     private final BaseActions baseActions;
 
     @iOSXCUITFindBy(accessibility = "login_button")
-    @AndroidFindBy(xpath = "//android.widget.Button[@resource-id=\"tr.sisal.millipiyango.test:id/\" and @text=\"Üye Girişi\"]")
+    @AndroidFindBy(xpath = "//*[@text='Üye Girişi']")
     WebElement memberLoginButton;
 
     @iOSXCUITFindBy(xpath = "//XCUIElementTypeButton[@name='GİRİŞ YAP']")
@@ -24,11 +24,11 @@ public class LoginPage {
     WebElement loginButton;
 
     @iOSXCUITFindBy(accessibility = "Enter your email, TC number or account number")
-    @AndroidFindBy(xpath = "//android.view.View[@text=\"E-posta / TC Numarası / Hesap numarası\"]")
+    @AndroidFindBy(xpath = "//android.view.View[@text='E-posta / TC Numarası / Hesap numarası']/preceding-sibling::android.widget.EditText")
     WebElement usernameBox;
 
     @iOSXCUITFindBy(accessibility = "Enter your password")
-    @AndroidFindBy(id = "password")
+    @AndroidFindBy(xpath = "//android.widget.EditText[@password='true']")
     WebElement passwordBox;
 
     @iOSXCUITFindBy(accessibility = "modal close button")
@@ -36,7 +36,7 @@ public class LoginPage {
     WebElement modalCloseButton;
 
     @iOSXCUITFindBy(accessibility = "balance_label")
-    @AndroidFindBy(xpath = "//android.widget.TextView[@resource-id=\"tr.sisal.millipiyango.test:id/\" and @text=\"612.454.889,17 ₺\"]")
+    @AndroidFindBy(xpath = "//android.widget.TextView[contains(@text,'₺')]")
     WebElement balance;
 
     @iOSXCUITFindBy(accessibility = "error_message")
@@ -79,7 +79,14 @@ public class LoginPage {
     }
 
     public void checkUnsuccessfulLogin() {
-        baseActions.waitForVisibility(balance);
+        Assert.assertTrue(
+                baseActions.isDisplayed(loginButton),
+                "Login form should remain visible after an unsuccessful login"
+        );
+        Assert.assertFalse(
+                baseActions.isDisplayed(balance),
+                "Balance must not be visible after an unsuccessful login"
+        );
     }
 
     public void checkErrorMessage(String expectedMessage) {

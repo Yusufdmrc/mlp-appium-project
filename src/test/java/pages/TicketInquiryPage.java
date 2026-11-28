@@ -18,35 +18,35 @@ public class TicketInquiryPage {
     // -------------------- NAVIGATION ELEMENTS --------------------
 
     @iOSXCUITFindBy(accessibility = "results_tab")
-    @AndroidFindBy(accessibility = "results_tab")
+    @AndroidFindBy(accessibility = "Kontrolör")
     private WebElement resultsTab;
 
     @iOSXCUITFindBy(accessibility = "lotteries_button")
-    @AndroidFindBy(accessibility = "lotteries_button")
+    @AndroidFindBy(accessibility = "Enter code manually")
     private WebElement lotteriesButton;
 
     // -------------------- TICKET INQUIRY ELEMENTS --------------------
 
     @iOSXCUITFindBy(accessibility = "ticket_serial_input")
-    @AndroidFindBy(accessibility = "ticket_serial_input")
+    @AndroidFindBy(xpath = "//android.widget.EditText[@hint='Seri numarasını gir, kazancını öğren']")
     private WebElement ticketSerialInput;
 
     @iOSXCUITFindBy(accessibility = "query_ticket_button")
-    @AndroidFindBy(accessibility = "query_ticket_button")
+    @AndroidFindBy(xpath = "//android.widget.Button[@text='SORGULA']")
     private WebElement queryTicketButton;
 
     // -------------------- RESULT ELEMENTS --------------------
 
     @iOSXCUITFindBy(accessibility = "winning_ticket_label")
-    @AndroidFindBy(accessibility = "winning_ticket_label")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='KAZANILAN İKRAMİYE']")
     private WebElement winningTicketLabel;
 
     @iOSXCUITFindBy(accessibility = "losing_ticket_label")
-    @AndroidFindBy(accessibility = "losing_ticket_label")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Bu bilete ikramiye isabet etmedi']")
     private WebElement losingTicketLabel;
 
     @iOSXCUITFindBy(accessibility = "invalid_ticket_label")
-    @AndroidFindBy(accessibility = "invalid_ticket_label")
+    @AndroidFindBy(xpath = "//android.widget.TextView[@resource-id='tr.sisal.millipiyango.test:id/tvDialogInfo' and @text='Bu makbuz kodu için veri bulunmuyor']")
     private WebElement invalidTicketLabel;
 
     // -------------------- CONSTRUCTOR --------------------
@@ -59,8 +59,8 @@ public class TicketInquiryPage {
     // -------------------- PAGE ACTIONS --------------------
 
     /**
-     * Navigates from the home screen to the Lotteries (Çekilişler) section
-     * by tapping the Results tab first and then the Lotteries entry.
+     * Opens the ticket checker from the home screen, then selects manual serial entry.
+     * Camera permission must already be granted on Android.
      */
     public void navigateToLotteryResults() {
         baseActions.click(resultsTab);

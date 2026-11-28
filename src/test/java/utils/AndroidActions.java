@@ -1,6 +1,7 @@
 package utils;
 
 import io.appium.java_client.AppiumBy;
+import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
@@ -13,6 +14,7 @@ import org.openqa.selenium.Point;
 import org.openqa.selenium.WebDriverException;
 
 import java.time.Duration;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -32,6 +34,34 @@ public class AndroidActions extends BaseActions {
     }
 
     // -------------------- SCROLL --------------------
+
+    /**
+     * Reveals a target in a horizontal strip without relying on UiScrollable's
+     * return value, which can be the container for embedded WebViews.
+     * Also supports the base AppiumDriver returned by DriverFactory.
+     */
+    public static WebElement scrollHorizontallyToElement(
+            AppiumDriver driver,
+            By containerLocator,
+            By targetLocator
+    ) {
+        BaseActions actions = new BaseActions(driver);
+        for (SwipeDirection direction : List.of(SwipeDirection.LEFT, SwipeDirection.RIGHT)) {
+            for (int attempt = 0; attempt < 4; attempt++) {
+                Optional<WebElement> target = actions.findDisplayedElement(targetLocator);
+                if (target.isPresent()) {
+                    return target.get();
+                }
+                WebElement container = actions.waitForVisibility(containerLocator);
+                driver.executeScript("mobile: swipeGesture", Map.of(
+                        "elementId", actions.getElementId(container),
+                        "direction", direction.getValue(),
+                        "percent", DEFAULT_SWIPE_PERCENT
+                ));
+            }
+        }
+        return actions.waitForVisibility(targetLocator);
+    }
 
     /**
      * Scrolls the content downward.

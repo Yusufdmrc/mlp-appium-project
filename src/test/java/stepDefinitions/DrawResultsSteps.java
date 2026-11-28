@@ -18,16 +18,16 @@ public class DrawResultsSteps {
 
     @Given("User navigates to the Draw Results page")
     public void userNavigatesToTheDrawResultPage() {
-        drawResultsPage.navigateToDrawResults();
+        drawResultsPage().navigateToDrawResults();
     }
 
     @When("User filters results by {string}")
     public void userFiltersResultsBy(String game) {
-        drawResultsPage.filterByGame(game);
+        drawResultsPage().filterByGame(game);
     }
 
     @Then("User verifies that the results belong to {string}")
     public void userVerifiesThatTheResultsBelongTo(String game) {
-        drawResultsPage.verifyResultsBelongToGame();
+        drawResultsPage().verifyResultsBelongToGame(game);
     }
 }

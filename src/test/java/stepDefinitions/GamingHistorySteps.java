@@ -19,25 +19,33 @@ public class GamingHistorySteps {
 
     @Given("User navigates to the Gaming History page")
     public void userNavigatesToTheGamingHistoryPage() {
+        gamingHistoryPage().navigateToGamingHistory();
     }
 
     @When("The user filters by selecting the {string} {string} and {string}")
-    public void theUserFiltersBySelectingTheAnd(String arg0, String arg1, String arg2, String arg3, String arg4, String arg5) {
+    public void theUserFiltersBySelectingTheAnd(String game, String status, String dateRange) {
+        gamingHistoryPage().filterByGame(game);
+        gamingHistoryPage().filterByStatus(status);
+        gamingHistoryPage().filterByDateRange(dateRange);
     }
 
     @When("User clicks to the detail button")
     public void userClicksToTheDetailButton() {
+        gamingHistoryPage().openFirstTicketDetails();
     }
 
     @Then("The user verifies the ticket detail {string} according to the selected  {string}")
-    public void theUserVerifiesTheTicketDetailAccordingToTheSelected(String arg0, String arg1, String arg2, String arg3) {
+    public void theUserVerifiesTheTicketDetailAccordingToTheSelected(String message, String status) {
+        gamingHistoryPage().verifyTicketDetailMessage(message, status);
     }
 
     @When("The user filters by selecting the {string}")
-    public void theUserFiltersBySelectingThe(String arg0, String arg1) {
+    public void theUserFiltersBySelectingThe(String game) {
+        gamingHistoryPage().filterByGame(game);
     }
 
     @Then("User confirms successful filtering of game {string}")
-    public void userConfirmsSuccessfulFilteringOfGame(String arg0, String arg1) {
+    public void userConfirmsSuccessfulFilteringOfGame(String drawName) {
+        gamingHistoryPage().verifyGameFilterSelected(drawName);
     }
 }

@@ -26,13 +26,13 @@ public class WithdrawalPage {
     @AndroidFindBy(accessibility = "+ YENİ̇ EKLE")
     WebElement newAddButton;
     @iOSXCUITFindBy(className = "XCUIElementTypeTextField")
-    @AndroidFindBy(className = "XCUIElementTypeTextField")
+    @AndroidFindBy(className = "android.widget.EditText")
     WebElement ibanField;
     @iOSXCUITFindBy(accessibility = "DOĞRULA")
     @AndroidFindBy(accessibility = "DOĞRULA")
     WebElement verifyButton;
     @iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeTextField[`value == \"Kısa isim oluştur\"`]")
-    @AndroidFindBy(androidDataMatcher = "**/XCUIElementTypeTextField[`value == \"Kısa isim oluştur\"`]")
+    @AndroidFindBy(xpath = "//android.widget.EditText[@hint='Kısa isim oluştur' or @text='Kısa isim oluştur']")
     WebElement shortNameField;
     @iOSXCUITFindBy(accessibility = "KAYDET")
     @AndroidFindBy(accessibility = "KAYDET")
@@ -41,7 +41,7 @@ public class WithdrawalPage {
     @AndroidFindBy(accessibility = "Para Çekme")
     WebElement drawMoneyButton;
     @iOSXCUITFindBy(className = "XCUIElementTypeTextField")
-    @AndroidFindBy(className = "XCUIElementTypeTextField")
+    @AndroidFindBy(className = "android.widget.EditText")
     WebElement amountField;
     @iOSXCUITFindBy(accessibility = "ONAYLA")
     @AndroidFindBy(accessibility = "ONAYLA")
@@ -72,15 +72,15 @@ public class WithdrawalPage {
 
     public void addNewIban(String ibanNo, String shortName) {
         baseActions.click(newAddButton);
-        ibanField.sendKeys(getWithdrawalValue(ibanNo));
+        baseActions.clearAndSend(ibanField, getWithdrawalValue(ibanNo));
         baseActions.click(verifyButton);
-        shortNameField.sendKeys(getWithdrawalValue(shortName));
+        baseActions.clearAndSend(shortNameField, getWithdrawalValue(shortName));
         baseActions.click(saveButton);
     }
 
     public void withdraw(String price) {
         baseActions.click(drawMoneyButton);
-        amountField.sendKeys(getWithdrawalValue(price));
+        baseActions.clearAndSend(amountField, getWithdrawalValue(price));
         baseActions.click(confirmButton);
     }
 

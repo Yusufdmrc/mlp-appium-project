@@ -20,35 +20,35 @@ public class PasswordRetrievalPage {
     // -------------------- NAVIGATION --------------------
 
     @iOSXCUITFindBy(accessibility = "forgot_password_link")
-    @AndroidFindBy(accessibility = "forgot_password_link")
+    @AndroidFindBy(accessibility = "Şifreni mi unuttun?")
     private WebElement forgotPasswordLink;
 
     // -------------------- FORM FIELDS --------------------
 
     @iOSXCUITFindBy(accessibility = "tc_id_input")
-    @AndroidFindBy(accessibility = "tc_id_input")
+    @AndroidFindBy(xpath = "//android.view.View[@text='TC Kimlik numarası']/preceding-sibling::android.widget.EditText")
     private WebElement tcIdInput;
 
     @iOSXCUITFindBy(accessibility = "birthdate_input")
-    @AndroidFindBy(accessibility = "birthdate_input")
+    @AndroidFindBy(xpath = "//android.view.View[@text='Doğum Tarihi']/preceding-sibling::android.view.View//android.widget.EditText")
     private WebElement birthdateInput;
 
     @iOSXCUITFindBy(accessibility = "email_input")
-    @AndroidFindBy(accessibility = "email_input")
+    @AndroidFindBy(xpath = "//android.view.View[@text='E-posta adresi veya Cep telefonu numarası']/preceding-sibling::android.widget.EditText")
     private WebElement emailInput;
 
     @iOSXCUITFindBy(accessibility = "continue_button")
-    @AndroidFindBy(accessibility = "continue_button")
+    @AndroidFindBy(xpath = "//android.widget.Button[@text='DEVAM']")
     private WebElement continueButton;
 
     // -------------------- OTP FIELDS --------------------
 
     @iOSXCUITFindBy(accessibility = "otp_input")
-    @AndroidFindBy(accessibility = "otp_input")
+    @AndroidFindBy(xpath = "//android.webkit.WebView//android.widget.EditText")
     private WebElement otpInput;
 
     @iOSXCUITFindBy(accessibility = "submit_otp_button")
-    @AndroidFindBy(accessibility = "submit_otp_button")
+    @AndroidFindBy(xpath = "//android.widget.Button[@text='ONAYLA']")
     private WebElement submitOtpButton;
 
     // -------------------- CONSTRUCTOR --------------------

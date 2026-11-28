@@ -129,26 +129,6 @@
                 </executions>
             </plugin>
 
-            <!-- Prints a clickable local report path after Allure finishes. -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-antrun-plugin</artifactId>
-                <version>3.1.0</version>
-                <executions>
-                    <execution>
-                        <id>print-allure-report-link</id>
-                        <phase>test</phase>
-                        <goals>
-                            <goal>run</goal>
-                        </goals>
-                        <configuration>
-                            <target>
-                                <echo>Allure report: file://${project.build.directory}/site/allure-maven-plugin/index.html</echo>
-                            </target>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
         </plugins>
     </build>
 
