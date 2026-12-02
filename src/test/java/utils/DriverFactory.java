@@ -35,6 +35,7 @@ public class DriverFactory {
             androidOptions.setAppPackage(properties.getProperty("androidAppPackage"));
             androidOptions.setAppActivity(properties.getProperty("androidAppActivity"));
             androidOptions.setAutomationName("UiAutomator2");
+            androidOptions.setAutoGrantPermissions(true);
 
             capabilities = androidOptions;
 
@@ -103,14 +104,16 @@ public class DriverFactory {
 
     public static void stopServer() {
 
-        if (driver != null) {
-            driver.quit();
+        try {
+            if (driver != null) {
+                driver.quit();
+            }
+        } finally {
             driver = null;
-        }
-
-        if (service != null) {
-            service.stop();
-            service = null;
+            if (service != null) {
+                service.stop();
+                service = null;
+            }
         }
     }
 

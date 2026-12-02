@@ -113,11 +113,27 @@
                 </configuration>
             </plugin>
 
+            <!-- Run the main Cucumber runner, then rerun the failed-scenario list once. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.3</version>
+                <configuration>
+                    <suiteXmlFiles>
+                        <suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
+                    </suiteXmlFiles>
+                </configuration>
+            </plugin>
+
             <!-- Generates target/site/allure-maven-plugin/index.html from target/allure-results -->
             <plugin>
                 <groupId>io.qameta.allure</groupId>
                 <artifactId>allure-maven</artifactId>
                 <version>3.0.2</version>
+                <configuration>
+                    <!-- Keep the report renderer compatible with the Allure Java 2.x adapters. -->
+                    <reportVersion>2.46.1</reportVersion>
+                </configuration>
                 <executions>
                     <execution>
                         <id>generate-allure-report-after-tests</id>

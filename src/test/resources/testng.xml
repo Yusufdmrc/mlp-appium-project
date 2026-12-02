@@ -1,5 +1,5 @@
 <suite name="Parallel" verbose="1">
-    <parameter name="platform" value="IOS"/>
+    <parameter name="platform" value="Android"/>
     <test name="Appium Project">
         <classes>
             <class name="testRunners.TestRunner"/>

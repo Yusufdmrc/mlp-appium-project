@@ -24,6 +24,9 @@ public class Hooks {
         }
         properties = ConfigReader.initialize_Properties();
         driver = DriverFactory.initialize_Driver(platform);
+        if ("Android".equalsIgnoreCase(platform)) {
+            AndroidStartupPromptHandler.handleStartupPrompts(driver);
+        }
         System.out.println("Test execution started on: " + platform);
     }
 
@@ -69,7 +72,8 @@ public class Hooks {
                 final byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
                 scenario.attach(screenshot, "image/png", "Failed Scenario Screenshot");
             }
-            driver.quit();
+            DriverFactory.stopServer();
+            driver = null;
             System.out.println("Test execution completed. Driver closed.");
         }
     }

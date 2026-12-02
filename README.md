@@ -86,7 +86,9 @@ Do not commit test-user credentials, passwords, IBANs, or signing information to
 
 ## Running the tests
 
-The default platform is iOS. To run all tests with Maven and generate the Allure report automatically:
+Maven runs the TestNG suite in order: `TestRunner` executes first, then `FailedTestRunner` retries scenarios recorded in `target/failedrerun.txt` once. The Allure report is generated automatically afterward.
+
+Run all tests with Maven:
 
 ```bash
 mvn clean test
@@ -96,6 +98,12 @@ Run Android tests:
 
 ```bash
 mvn clean test -Dplatform=Android
+```
+
+Run only the Android successful-login scenario; any failure is retried once automatically:
+
+```bash
+mvn clean test -Dplatform=Android -Dcucumber.filter.tags=@SuccessfulLogin
 ```
 
 Run iOS tests:
@@ -110,7 +118,7 @@ To validate compilation without running tests:
 mvn -DskipTests test-compile
 ```
 
-To rerun failed scenarios listed in `target/failedrerun.txt`:
+To run only the retry runner manually after a previous test run:
 
 ```bash
 mvn -Dtest=FailedTestRunner test
