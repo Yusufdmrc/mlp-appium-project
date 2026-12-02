@@ -51,7 +51,7 @@ public class DriverFactory {
             iosOptions.setShowXcodeLog(true);
             iosOptions.setCapability(
                     "appium:xcodeOrgId",
-                    properties.getProperty("iosXcodeOrgId")
+                    properties.getProperty("iosXcodeOrgId").trim()
             );
             iosOptions.setCapability(
                     "appium:xcodeSigningId",
