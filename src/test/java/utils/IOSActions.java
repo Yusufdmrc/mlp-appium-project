@@ -1,12 +1,14 @@
 package utils;
 
 import io.appium.java_client.AppiumBy;
+import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.ios.IOSDriver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.Point;
+import org.openqa.selenium.Rectangle;
 import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.WebElement;
 
@@ -32,6 +34,37 @@ public class IOSActions extends BaseActions{
     }
 
     // -------------------- SCROLL --------------------
+
+    /**
+     * Brings a horizontal filter into its container's viewport. On iOS,
+     * isDisplayed() can be true even when the item's frame is off screen.
+     */
+    public static void scrollHorizontallyToElement(AppiumDriver driver, By containerLocator,
+                                                    WebElement target) {
+        for (int attempt = 0; attempt <= DEFAULT_MAX_SWIPES; attempt++) {
+            WebElement container = driver.findElement(containerLocator);
+            Rectangle viewport = container.getRect();
+            Rectangle item = target.getRect();
+            int centerX = item.getX() + item.getWidth() / 2;
+            if (target.isDisplayed() && centerX >= viewport.getX()
+                    && centerX < viewport.getX() + viewport.getWidth()) {
+                return;
+            }
+            if (attempt == DEFAULT_MAX_SWIPES) {
+                break;
+            }
+            // A native swipe can skip the entire strip through momentum.
+            // Drag half a viewport so short chips cannot oscillate off screen.
+            boolean moveRight = centerX < viewport.getX();
+            double startX = viewport.getX() + viewport.getWidth() * (moveRight ? 0.25 : 0.75);
+            double endX = viewport.getX() + viewport.getWidth() * (moveRight ? 0.75 : 0.25);
+            double centerY = viewport.getY() + viewport.getHeight() / 2.0;
+            driver.executeScript("mobile: dragFromToForDuration", Map.of(
+                    "duration", 0.5, "fromX", startX, "toX", endX,
+                    "fromY", centerY, "toY", centerY));
+        }
+        throw new NoSuchElementException("iOS filter could not be brought into view: " + target);
+    }
 
     /**
      * Scrolls the content on the screen downward.

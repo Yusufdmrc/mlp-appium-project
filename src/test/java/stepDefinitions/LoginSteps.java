@@ -121,7 +121,9 @@ public class LoginSteps {
 
     @And("User logs into the app with {string} and {string} credentials")
     public void userLogsIntoTheAppWithCredentials(String password, String tcIdKey) {
-        loginPage().login(LoginHelper.getUserName(tcIdKey), password);
+        loginPage().writeUsernameForUsernameField(LoginHelper.getUserName(tcIdKey));
+        loginPage().writePasswordForPasswordField(password);
+        loginPage().clickLogin();
     }
 
     @Then("User verifies the login with {string} is successful")

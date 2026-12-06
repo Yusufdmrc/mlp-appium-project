@@ -72,6 +72,11 @@ iosDeviceName=<ios-device-name>
 iosXcodeOrgId=<apple-development-team-id>
 iosXcodeSigningId=Apple Development
 iosUpdatedWDABundleId=<wda-bundle-id>
+iosUsePrebuiltWDA=false
+# Required only when iosUsePrebuiltWDA=true:
+iosDerivedDataPath=<absolute-path-to-persistent-wda-derived-data>
+# Optional minimum OS for the WDA build, not the connected device's OS version:
+iosWdaDeploymentTarget=17.0
 
 correct.tc.id=<test-user-id>
 correct.account.no=<test-account-number>
@@ -168,12 +173,35 @@ Cucumber’s `pretty` and `summary` plugins display test steps and summary resul
 
 The platform is resolved in the following order:
 
-1. The `platform` parameter in the TestNG XML
-2. The `PLATFORM` environment variable
-3. The `-Dplatform=IOS|Android` system property
+1. The `-Dplatform=ios|android` system property (case insensitive)
+2. The `platform` parameter in the TestNG XML
+3. The `PLATFORM` environment variable
 4. `IOS` by default
 
-The default platform in `src/test/resources/testng.xml` is `IOS`.
+The default platform in `src/test/resources/testng.xml` is `Android`.
+
+### Real iPhone and signed WDA
+
+`iosXcodeOrgId` must be the Team ID shown for the signing team, not the identifier
+in parentheses in an Apple Development certificate's display name. The matching
+Apple account must be available in Xcode Settings > Apple Accounts.
+
+To use a WDA build with a minimum deployment target supported by the installed SDK,
+set `iosUsePrebuiltWDA=true` and `iosDerivedDataPath` to a persistent local directory,
+then build the signed test runner:
+
+```bash
+python3 scripts/build-ios-wda.py
+```
+
+Run this again when the provisioning profile expires or after changing the WDA
+version, signing team, bundle ID, or device. On the iPhone, enable Developer Mode
+and trust your own developer certificate under Settings > General > VPN & Device
+Management if iOS requests it. A successful build or a paired device alone does
+not prove that an Appium session can start.
+
+See [the iOS locator audit](docs/ios-locator-audit.md) for device checks,
+validated locators, and remaining test-data requirements.
 
 ## Security and contribution guidelines
 

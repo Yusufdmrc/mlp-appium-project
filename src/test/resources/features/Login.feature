@@ -69,16 +69,16 @@ Feature: Login Check Test Cases
     And User enters and submits OTP for password update
     And User changes the password with "<password>" on Password Retrieval Screen and submits
     And User navigates to the Login Page from Password Update Screen
-    And User logs into the app with "<password>" and "tcId" credentials
+    And User logs into the app with "<password>" and "<tcId>" credentials
     Then User verifies the login with "<password>" is successful
 
     @password1
     Examples:
       | password   | tcId        | birthDate | email        |
-      | Piyango.59 | correctTcId | 10122001  | correctEmail |
+      | Piyango.59 | correctTcId | 12102001  | correctEmail |
 
     @password2
     Examples:
       | password  | tcId        | birthDate | email        |
-      | Piyango1. | correctTcId | 10122001  | correctEmail |
+      | Piyango1. | correctTcId | 12102001    | correctEmail |
 

@@ -19,35 +19,35 @@ public class PasswordRetrievalPage {
 
     // -------------------- NAVIGATION --------------------
 
-    @iOSXCUITFindBy(accessibility = "forgot_password_link")
+    @iOSXCUITFindBy(iOSNsPredicate = "type == 'XCUIElementTypeLink' AND name == 'Şifreni mi unuttun?'")
     @AndroidFindBy(accessibility = "Şifreni mi unuttun?")
     private WebElement forgotPasswordLink;
 
     // -------------------- FORM FIELDS --------------------
 
-    @iOSXCUITFindBy(accessibility = "tc_id_input")
+    @iOSXCUITFindBy(accessibility = "Enter your TC ID number")
     @AndroidFindBy(xpath = "//android.view.View[@text='TC Kimlik numarası']/preceding-sibling::android.widget.EditText")
     private WebElement tcIdInput;
 
-    @iOSXCUITFindBy(accessibility = "birthdate_input")
+    @iOSXCUITFindBy(accessibility = "Enter your birth date")
     @AndroidFindBy(xpath = "//android.view.View[@text='Doğum Tarihi']/preceding-sibling::android.view.View//android.widget.EditText")
     private WebElement birthdateInput;
 
-    @iOSXCUITFindBy(accessibility = "email_input")
+    @iOSXCUITFindBy(accessibility = "Enter your email or phone number")
     @AndroidFindBy(xpath = "//android.view.View[@text='E-posta adresi veya Cep telefonu numarası']/preceding-sibling::android.widget.EditText")
     private WebElement emailInput;
 
-    @iOSXCUITFindBy(accessibility = "continue_button")
+    @iOSXCUITFindBy(accessibility = "DEVAM")
     @AndroidFindBy(xpath = "//android.widget.Button[@text='DEVAM']")
     private WebElement continueButton;
 
     // -------------------- OTP FIELDS --------------------
 
-    @iOSXCUITFindBy(accessibility = "otp_input")
+    @iOSXCUITFindBy(accessibility = "Enter your otp code")
     @AndroidFindBy(xpath = "//android.webkit.WebView//android.widget.EditText")
     private WebElement otpInput;
 
-    @iOSXCUITFindBy(accessibility = "submit_otp_button")
+    @iOSXCUITFindBy(iOSNsPredicate = "type == 'XCUIElementTypeButton' AND name == 'ONAYLA'")
     @AndroidFindBy(xpath = "//android.widget.Button[@text='ONAYLA']")
     private WebElement submitOtpButton;
 

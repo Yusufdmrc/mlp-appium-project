@@ -4,11 +4,13 @@ import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import io.appium.java_client.pagefactory.iOSXCUITFindBy;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 import org.testng.Assert;
 import utils.BaseActions;
+import utils.IOSActions;
 
 import java.time.Duration;
 import java.util.List;
@@ -16,32 +18,46 @@ import java.util.List;
 public class GamingHistoryPage {
     private final BaseActions baseActions;
     private final AppiumDriver driver;
+    private final boolean android;
+    private static final By IOS_GAME_FILTER_STRIP = By.xpath(
+            "//XCUIElementTypeScrollView[.//XCUIElementTypeStaticText[@name='category_all'] and not(.//XCUIElementTypeScrollView)]");
+    private static final By IOS_STATUS_FILTER_STRIP = AppiumBy.iOSNsPredicateString(
+            "type == 'XCUIElementTypeScrollView' AND name BEGINSWITH 'state_filter_'");
 
     // Android locators captured from the connected test device.
-    // iOS annotations require a connected iPhone and are intentionally not inferred.
+    // iOS navigation and filters captured from the connected iPhone.
+    // Detail elements and the all-status action still require device evidence.
     // -------------------- NAVIGATION / GAME FILTERS --------------------
 
+    @iOSXCUITFindBy(accessibility = "Biletlerim")
     @AndroidFindBy(accessibility = "Biletlerim")
     private WebElement gamingHistoryTab;
 
+    @iOSXCUITFindBy(accessibility = "category_all")
     @AndroidFindBy(accessibility = "TÜM ÇEKİLİŞLER")
     private WebElement allGamesFilter;
 
+    @iOSXCUITFindBy(accessibility = "category_millipiyango")
     @AndroidFindBy(accessibility = "MİLLİ PİYANGO")
     private WebElement milliPiyangoFilter;
 
+    @iOSXCUITFindBy(accessibility = "category_sayisalloto")
     @AndroidFindBy(accessibility = "SAYISAL LOTO")
     private WebElement sayisalLotoFilter;
 
+    @iOSXCUITFindBy(accessibility = "category_superloto")
     @AndroidFindBy(accessibility = "SÜPER LOTO")
     private WebElement superLotoFilter;
 
+    @iOSXCUITFindBy(accessibility = "category_sanstopu")
     @AndroidFindBy(accessibility = "ŞANS TOPU")
     private WebElement sansTopuFilter;
 
+    @iOSXCUITFindBy(accessibility = "category_onnumara")
     @AndroidFindBy(accessibility = "ON NUMARA")
     private WebElement onNumaraFilter;
 
+    @iOSXCUITFindBy(accessibility = "category_hizlionnumara")
     @AndroidFindBy(accessibility = "HIZLI ON NUMARA")
     private WebElement hizliOnNumaraFilter;
 
@@ -50,42 +66,54 @@ public class GamingHistoryPage {
     @AndroidFindBy(accessibility = "Filtre Tümü")
     private WebElement allStatusesFilter;
 
+    @iOSXCUITFindBy(accessibility = "state_option_Çekiliş Bekleyen")
     @AndroidFindBy(accessibility = "Filtre Çekiliş Bekleyen")
     private WebElement waitingForDrawFilter;
 
+    @iOSXCUITFindBy(accessibility = "state_option_Çekiliş Sonuçları Bekleyen")
     @AndroidFindBy(accessibility = "Filtre Çekiliş Sonuçları Bekleyen")
     private WebElement waitingForResultsFilter;
 
+    @iOSXCUITFindBy(iOSNsPredicate = "type == 'XCUIElementTypeStaticText' AND name == 'state_option_Kazanan'")
     @AndroidFindBy(accessibility = "Filtre Kazanan")
     private WebElement winningFilter;
 
+    @iOSXCUITFindBy(accessibility = "state_option_Kaybeden")
     @AndroidFindBy(accessibility = "Filtre Kaybeden")
     private WebElement losingFilter;
 
     // -------------------- DATE RANGE --------------------
 
     // The selected range changes both text and content-desc; anchor to the fixed label.
+    @iOSXCUITFindBy(iOSNsPredicate = "type == 'XCUIElementTypeButton' AND name == 'period_container'")
     @AndroidFindBy(xpath = "//android.widget.TextView[@text='Tarih Aralığı']/following-sibling::android.widget.TextView")
     private WebElement dateRangeButton;
 
+    @iOSXCUITFindBy(accessibility = "Bugün")
     @AndroidFindBy(xpath = "//android.widget.TextView[@resource-id='android:id/text1' and @text='Bugün']")
     private WebElement todayDateRange;
 
+    @iOSXCUITFindBy(accessibility = "Son 3 gün")
     @AndroidFindBy(xpath = "//android.widget.TextView[@resource-id='android:id/text1' and @text='Son 3 gün']")
     private WebElement lastThreeDaysDateRange;
 
+    @iOSXCUITFindBy(accessibility = "Son 7 gün")
     @AndroidFindBy(xpath = "//android.widget.TextView[@resource-id='android:id/text1' and @text='Son 7 gün']")
     private WebElement lastSevenDaysDateRange;
 
+    @iOSXCUITFindBy(accessibility = "Son 15 gün")
     @AndroidFindBy(xpath = "//android.widget.TextView[@resource-id='android:id/text1' and @text='Son 15 gün']")
     private WebElement lastFifteenDaysDateRange;
 
+    @iOSXCUITFindBy(accessibility = "Son 30 gün")
     @AndroidFindBy(xpath = "//android.widget.TextView[@resource-id='android:id/text1' and @text='Son 30 gün']")
     private WebElement lastThirtyDaysDateRange;
 
+    @iOSXCUITFindBy(accessibility = "Son 2 ay")
     @AndroidFindBy(xpath = "//android.widget.TextView[@resource-id='android:id/text1' and @text='Son 2 ay']")
     private WebElement lastTwoMonthsDateRange;
 
+    @iOSXCUITFindBy(accessibility = "Son 3 ay")
     @AndroidFindBy(xpath = "//android.widget.TextView[@resource-id='android:id/text1' and @text='Son 3 ay']")
     private WebElement lastThreeMonthsDateRange;
 
@@ -107,6 +135,7 @@ public class GamingHistoryPage {
         PageFactory.initElements(new AppiumFieldDecorator(driver, Duration.ofSeconds(10)), this);
         this.baseActions = new BaseActions(driver);
         this.driver = driver;
+        this.android = "Android".equalsIgnoreCase(String.valueOf(driver.getCapabilities().getCapability("platformName")));
     }
 
     public void navigateToGamingHistory() {
@@ -124,6 +153,9 @@ public class GamingHistoryPage {
             case "hizli on numara" -> hizliOnNumaraFilter;
             default -> throw new IllegalArgumentException("Unsupported game filter: " + game);
         };
+        if (!android) {
+            IOSActions.scrollHorizontallyToElement(driver, IOS_GAME_FILTER_STRIP, filter);
+        }
         baseActions.click(filter);
     }
 
@@ -136,6 +168,13 @@ public class GamingHistoryPage {
             case "kaybeden" -> losingFilter;
             default -> throw new IllegalArgumentException("Unsupported ticket status filter: " + status);
         };
+        if (!android) {
+            if (filter == allStatusesFilter) {
+                throw new UnsupportedOperationException(
+                        "The inspected iOS status strip exposes no all-status control; only individual statuses are available");
+            }
+            IOSActions.scrollHorizontallyToElement(driver, IOS_STATUS_FILTER_STRIP, filter);
+        }
         baseActions.click(filter);
     }
 
@@ -164,8 +203,11 @@ public class GamingHistoryPage {
 
     public void verifyTicketDetailMessage(String expectedMessage, String selectedStatus) {
         baseActions.waitForVisibility(ticketDetailTitle);
-        boolean messageVisible = baseActions.isDisplayed(By.xpath(
-                "//*[contains(@text, '" + xpathLiteral(expectedMessage) + "')]"));
+        By messageLocator = android
+                ? By.xpath("//*[contains(@text, '" + xpathLiteral(expectedMessage) + "')]")
+                : AppiumBy.iOSNsPredicateString("type == 'XCUIElementTypeStaticText' AND label CONTAINS '"
+                        + expectedMessage.replace("\\", "\\\\").replace("'", "\\'") + "'");
+        boolean messageVisible = baseActions.isDisplayed(messageLocator);
         Assert.assertTrue(messageVisible,
                 "Ticket detail message was not visible for status '" + selectedStatus +
                         "'. Expected text: " + expectedMessage);
@@ -181,6 +223,10 @@ public class GamingHistoryPage {
             case "milli piyango" -> "MİLLİ PİYANGO";
             default -> throw new IllegalArgumentException("Unsupported game filter: " + drawName);
         };
+        if (!android) {
+            throw new UnsupportedOperationException(
+                    "iOS game categories expose no selected accessibility state; result verification requires ticket data");
+        }
         WebElement selectedFilter = driver.findElement(AppiumBy.accessibilityId(label));
         String selected = selectedFilter.getAttribute("selected");
         String checked = selectedFilter.getAttribute("checked");
@@ -204,7 +250,7 @@ public class GamingHistoryPage {
     private String normalize(String value) {
         return value.trim().toLowerCase(java.util.Locale.forLanguageTag("tr"))
                 .replace('ı', 'i').replace('ş', 's').replace('ü', 'u')
-                .replace('ö', 'o').replace('ç', 'c').replace('ğ', 'g');
+                .replace('ö', 'o').replace('ç', 'c').replace('ğ', 'g').replace('-', ' ');
     }
 
     private String xpathLiteral(String value) {

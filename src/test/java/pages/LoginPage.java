@@ -14,6 +14,7 @@ import java.time.Duration;
 public class LoginPage {
 
     private final BaseActions baseActions;
+    private final boolean android;
 
     @iOSXCUITFindBy(accessibility = "login_button")
     @AndroidFindBy(xpath = "//*[@text='Üye Girişi']")
@@ -50,6 +51,7 @@ public class LoginPage {
     public LoginPage(AppiumDriver driver) {
         PageFactory.initElements(new AppiumFieldDecorator(driver, Duration.ofSeconds(10)), this);
         this.baseActions = new BaseActions(driver);
+        this.android = "Android".equalsIgnoreCase(String.valueOf(driver.getCapabilities().getCapability("platformName")));
     }
 
 
@@ -74,7 +76,9 @@ public class LoginPage {
     }
 
     public void checkSuccessful() {
-        baseActions.click(modalCloseButton);
+        if (android || baseActions.isDisplayed(modalCloseButton)) {
+            baseActions.click(modalCloseButton);
+        }
         baseActions.waitForVisibility(balance);
     }
 

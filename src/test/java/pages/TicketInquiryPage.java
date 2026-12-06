@@ -1,6 +1,7 @@
 package pages;
 
 import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.iOSXCUITFindBy;
@@ -14,38 +15,43 @@ import java.time.Duration;
 public class TicketInquiryPage {
 
     private final BaseActions baseActions;
+    private final AppiumDriver driver;
+    private final boolean android;
+
+    @iOSXCUITFindBy(iOSNsPredicate = "type == 'XCUIElementTypeButton' AND name == 'Return'")
+    private WebElement keyboardReturnButton;
 
     // -------------------- NAVIGATION ELEMENTS --------------------
 
-    @iOSXCUITFindBy(accessibility = "results_tab")
+    @iOSXCUITFindBy(accessibility = "Kontrolör")
     @AndroidFindBy(accessibility = "Kontrolör")
     private WebElement resultsTab;
 
-    @iOSXCUITFindBy(accessibility = "lotteries_button")
+    @iOSXCUITFindBy(accessibility = "enter_code_manually_button")
     @AndroidFindBy(accessibility = "Enter code manually")
     private WebElement lotteriesButton;
 
     // -------------------- TICKET INQUIRY ELEMENTS --------------------
 
-    @iOSXCUITFindBy(accessibility = "ticket_serial_input")
+    @iOSXCUITFindBy(accessibility = "receipt_code_input")
     @AndroidFindBy(xpath = "//android.widget.EditText[@hint='Seri numarasını gir, kazancını öğren']")
     private WebElement ticketSerialInput;
 
-    @iOSXCUITFindBy(accessibility = "query_ticket_button")
+    @iOSXCUITFindBy(accessibility = "verify_button")
     @AndroidFindBy(xpath = "//android.widget.Button[@text='SORGULA']")
     private WebElement queryTicketButton;
 
     // -------------------- RESULT ELEMENTS --------------------
 
-    @iOSXCUITFindBy(accessibility = "winning_ticket_label")
+    @iOSXCUITFindBy(iOSNsPredicate = "type == 'XCUIElementTypeStaticText' AND name == 'body_container' AND label == 'KAZANILAN İKRAMİYE'")
     @AndroidFindBy(xpath = "//android.widget.TextView[@text='KAZANILAN İKRAMİYE']")
     private WebElement winningTicketLabel;
 
-    @iOSXCUITFindBy(accessibility = "losing_ticket_label")
+    @iOSXCUITFindBy(iOSNsPredicate = "type == 'XCUIElementTypeStaticText' AND name == 'body_container' AND label == 'Bu bilete ikramiye isabet etmedi.'")
     @AndroidFindBy(xpath = "//android.widget.TextView[@text='Bu bilete ikramiye isabet etmedi']")
     private WebElement losingTicketLabel;
 
-    @iOSXCUITFindBy(accessibility = "invalid_ticket_label")
+    @iOSXCUITFindBy(iOSNsPredicate = "type == 'XCUIElementTypeStaticText' AND name == 'errorView' AND label == 'Bu makbuz kodu için veri bulunmuyor'")
     @AndroidFindBy(xpath = "//android.widget.TextView[@resource-id='tr.sisal.millipiyango.test:id/tvDialogInfo' and @text='Bu makbuz kodu için veri bulunmuyor']")
     private WebElement invalidTicketLabel;
 
@@ -54,6 +60,8 @@ public class TicketInquiryPage {
     public TicketInquiryPage(AppiumDriver driver) {
         PageFactory.initElements(new AppiumFieldDecorator(driver, Duration.ofSeconds(10)), this);
         this.baseActions = new BaseActions(driver);
+        this.driver = driver;
+        this.android = "Android".equalsIgnoreCase(String.valueOf(driver.getCapabilities().getCapability("platformName")));
     }
 
     // -------------------- PAGE ACTIONS --------------------
@@ -75,6 +83,9 @@ public class TicketInquiryPage {
      */
     public void inquireTicket(String serialNumber) {
         baseActions.clearAndSend(ticketSerialInput, serialNumber);
+        if (!android && !driver.findElements(AppiumBy.className("XCUIElementTypeKeyboard")).isEmpty()) {
+            baseActions.click(keyboardReturnButton);
+        }
         baseActions.click(queryTicketButton);
     }
 

@@ -24,9 +24,7 @@ public class DriverFactory {
 
         properties = ConfigReader.getProperties();
 
-        startServer();
-
-        if (platform.equals("Android")) {
+        if ("Android".equalsIgnoreCase(platform)) {
 
             UiAutomator2Options androidOptions = new UiAutomator2Options();
 
@@ -39,7 +37,7 @@ public class DriverFactory {
 
             capabilities = androidOptions;
 
-        } else if (platform.equals("IOS")) {
+        } else if ("IOS".equalsIgnoreCase(platform)) {
 
             XCUITestOptions iosOptions = new XCUITestOptions();
 
@@ -65,13 +63,24 @@ public class DriverFactory {
                     "appium:allowProvisioningDeviceRegistration",
                     true
             );
-
+            // Optional: use a signed WDA built with the installed Xcode SDK.
+            // This also avoids rebuilding WDA with the device OS as its minimum target.
+            if (Boolean.parseBoolean(properties.getProperty("iosUsePrebuiltWDA", "false"))) {
+                String derivedDataPath = properties.getProperty("iosDerivedDataPath", "").trim();
+                if (derivedDataPath.isEmpty()) {
+                    throw new IllegalArgumentException("iosDerivedDataPath is required when iosUsePrebuiltWDA=true");
+                }
+                iosOptions.setCapability("appium:usePrebuiltWDA", true);
+                iosOptions.setCapability("appium:derivedDataPath", derivedDataPath);
+            }
 
             capabilities = iosOptions;
 
         } else {
             throw new IllegalArgumentException("Unsupported platform: " + platform);
         }
+
+        startServer();
 
         try {
             String appiumServerUrl = properties.getProperty("appiumServerUrl");

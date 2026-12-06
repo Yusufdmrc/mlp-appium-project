@@ -10,6 +10,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 import utils.AndroidActions;
 import utils.BaseActions;
+import utils.IOSActions;
 
 import java.time.Duration;
 
@@ -18,25 +19,28 @@ public class HomePage {
     private static final By GAME_TAB_STRIP = By.xpath(
             "//androidx.recyclerview.widget.RecyclerView[android.widget.FrameLayout[contains(@content-desc,' Tab')]]");
 
+    private static final By IOS_GAME_TAB_STRIP = By.xpath(
+            "//XCUIElementTypeScrollView[.//XCUIElementTypeImage[@name='game_category_superloto'] and not(.//XCUIElementTypeScrollView)]");
+
     private final BaseActions baseActions;
     private final boolean android;
     private final AppiumDriver driver;
 
     // -------------------- BOTTOM NAVIGATION / HOME --------------------
 
-    @iOSXCUITFindBy(accessibility = "sayisal_loto_home")
+    @iOSXCUITFindBy(accessibility = "game_category_sayisalloto")
     @AndroidFindBy(accessibility = "Sayısal Loto Tab")
     private WebElement sayisalLotoHomeButton;
 
-    @iOSXCUITFindBy(accessibility = "super_loto_home")
+    @iOSXCUITFindBy(accessibility = "game_category_superloto")
     @AndroidFindBy(accessibility = "Süper Loto Tab")
     private WebElement superLotoHomeButton;
 
-    @iOSXCUITFindBy(accessibility = "sans_topu_home")
+    @iOSXCUITFindBy(accessibility = "game_category_sanstopu")
     @AndroidFindBy(accessibility = "Şans Topu Tab")
     private WebElement sansTopuHomeButton;
 
-    @iOSXCUITFindBy(accessibility = "on_numara_home")
+    @iOSXCUITFindBy(accessibility = "game_category_onnumara")
     @AndroidFindBy(accessibility = "On Numara Tab")
     private WebElement onNumaraHomeButton;
 
@@ -62,10 +66,21 @@ public class HomePage {
         if (android) {
             AndroidActions.scrollHorizontallyToElement(driver, GAME_TAB_STRIP,
                     AppiumBy.accessibilityId(resolveGameName(gameName) + " Tab"));
+        } else {
+            IOSActions.scrollHorizontallyToElement(driver, IOS_GAME_TAB_STRIP, target);
         }
         baseActions.click(target);
         if (android) {
             baseActions.click(AppiumBy.accessibilityId(resolveGameName(gameName) + " Banner"));
+        } else {
+            String playButton = switch (gameName) {
+                case "Sayisal Loto" -> "sayisalloto_play_button";
+                case "Super Loto" -> "superloto_play_button";
+                case "Sans Topu" -> "sanstopu_play_button";
+                case "On Numara" -> "onnumara_play_button";
+                default -> throw new IllegalArgumentException("Unsupported game: " + gameName);
+            };
+            baseActions.click(AppiumBy.accessibilityId(playButton));
         }
     }
 

@@ -11,6 +11,7 @@ import org.openqa.selenium.support.PageFactory;
 import org.testng.Assert;
 import utils.AndroidActions;
 import utils.BaseActions;
+import utils.IOSActions;
 import utils.ConfigReader;
 
 import java.time.Duration;
@@ -29,45 +30,48 @@ public class LotteryGamesPage {
     private static final By GAME_TAB_STRIP = By.xpath(
             "//androidx.recyclerview.widget.RecyclerView[android.widget.FrameLayout[contains(@content-desc,' Tab')]]");
 
+    private static final By IOS_GAME_TAB_STRIP = By.xpath(
+            "//XCUIElementTypeScrollView[.//XCUIElementTypeImage[@name='game_category_superloto'] and not(.//XCUIElementTypeScrollView)]");
+
     private final BaseActions baseActions;
     private final boolean android;
     private final AppiumDriver driver;
 
     // -------------------- HOME PAGE NAVIGATION --------------------
 
-    @iOSXCUITFindBy(accessibility = "sayisal_loto_game")
+    @iOSXCUITFindBy(accessibility = "game_category_sayisalloto")
     @AndroidFindBy(accessibility = "Sayısal Loto Tab")
     private WebElement sayisalLotoGameButton;
 
-    @iOSXCUITFindBy(accessibility = "super_loto_game")
+    @iOSXCUITFindBy(accessibility = "game_category_superloto")
     @AndroidFindBy(accessibility = "Süper Loto Tab")
     private WebElement superLotoGameButton;
 
-    @iOSXCUITFindBy(accessibility = "sans_topu_game")
+    @iOSXCUITFindBy(accessibility = "game_category_sanstopu")
     @AndroidFindBy(accessibility = "Şans Topu Tab")
     private WebElement sansTopuGameButton;
 
-    @iOSXCUITFindBy(accessibility = "on_numara_game")
+    @iOSXCUITFindBy(accessibility = "game_category_onnumara")
     @AndroidFindBy(accessibility = "On Numara Tab")
     private WebElement onNumaraGameButton;
 
     // -------------------- GAME TYPE TABS --------------------
 
-    @iOSXCUITFindBy(accessibility = "simple_tab")
+    @iOSXCUITFindBy(accessibility = "Sen Seç")
     @AndroidFindBy(xpath = "//android.widget.Button[@text='Sen Seç']")
     private WebElement simpleTab;
 
-    @iOSXCUITFindBy(accessibility = "multiple_tab")
+    @iOSXCUITFindBy(accessibility = "Sistem Oyunu")
     @AndroidFindBy(xpath = "//android.widget.Button[@text='Sistem Oyunu']")
     private WebElement multipleTab;
 
     // -------------------- TICKET PURCHASE --------------------
 
-    @iOSXCUITFindBy(accessibility = "random_button")
+    @iOSXCUITFindBy(accessibility = "Rastgele")
     @AndroidFindBy(xpath = "//android.widget.Button[@text='Rastgele']")
     private WebElement randomButton;
 
-    @iOSXCUITFindBy(accessibility = "buy_button")
+    @iOSXCUITFindBy(accessibility = "SATIN AL")
     @AndroidFindBy(xpath = "//android.widget.Button[@text='SATIN AL']")
     private WebElement buyButton;
 
@@ -201,10 +205,21 @@ public class LotteryGamesPage {
         if (android) {
             AndroidActions.scrollHorizontallyToElement(driver, GAME_TAB_STRIP,
                     AppiumBy.accessibilityId(resolveGameName(gameName) + " Tab"));
+        } else {
+            IOSActions.scrollHorizontallyToElement(driver, IOS_GAME_TAB_STRIP, gameButton);
         }
         baseActions.click(gameButton);
         if (android) {
             baseActions.click(AppiumBy.accessibilityId(resolveGameName(gameName) + " Banner"));
+        } else {
+            String playButton = switch (gameName) {
+                case "Sayisal Loto" -> "sayisalloto_play_button";
+                case "Super Loto" -> "superloto_play_button";
+                case "Sans Topu" -> "sanstopu_play_button";
+                case "On Numara" -> "onnumara_play_button";
+                default -> throw new IllegalArgumentException("Unsupported game: " + gameName);
+            };
+            baseActions.click(AppiumBy.accessibilityId(playButton));
         }
     }
 

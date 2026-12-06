@@ -31,6 +31,11 @@ public class Hooks {
     }
 
     private String getPlatform() {
+        // An explicit CLI selection must override the suite's default platform.
+        String requestedPlatform = System.getProperty("platform");
+        if (requestedPlatform != null && !requestedPlatform.isBlank()) {
+            return requestedPlatform.trim();
+        }
         // Try getting from TestNG parameter (testng.xml)
         try {
             String platform = Reporter.getCurrentTestResult().getTestContext().getCurrentXmlTest().getParameter("platform");
